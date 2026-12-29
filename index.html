@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heart of the rose</title>
+<meta name="claude:search" content="A flirty board game for two adults on one phone. Players roll dice, move a bee and a butterfly around a spiral of rose petals, and draw private dare cards that get bolder toward the centre. Deep wine background with a large pink and red rose board. Also: couples game, date night game, dare cards, truth or dare style board game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#430a1b;--deep:#2c0511;--ink:#fff0ee;--soft:#f3bcc3;--hot:#ff5d73;--l0:#ffdcdd;--l1:#ffa3b0;--l2:#ee4f6c;--l3:#ad1537}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:28px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;padding:10px 20px;border:0;border-radius:24px;background:var(--deep);color:var(--ink);font-weight:600;cursor:pointer}
+button.main{background:var(--hot);color:#2c0511;font-weight:700;font-size:18px;width:100%;min-height:56px;border-radius:28px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1500px;margin:auto;padding:18px 16px 40px;display:grid;gap:14px 48px;grid-template-columns:minmax(0,1fr)}
+header p{color:var(--soft);margin-top:6px}
+#board{display:block;width:100%;margin:auto}#cam{transition:transform .35s ease-out}.playing header{display:none}.playing #board{cursor:pointer}
+.pawn{transition:transform .2s ease-out}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;color:var(--soft);font-size:14px}
+.key span{display:flex;align-items:center;gap:6px}.key svg{width:20px;height:20px}
+@media(max-width:819px){.art{margin-inline:-16px}.playing main{padding-top:0;padding-bottom:16px;gap:10px}.playing #board{height:max(300px,calc(100vh - 262px));height:max(300px,calc(100dvh - 262px))}}
+@media(min-width:820px){#board{max-height:calc(100vh - 80px)}.playing .art{grid-row:1}main{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);align-items:center;min-height:100vh}.art{grid-row:1/3}header{align-self:end}#panel{align-self:start}.playing #panel{align-self:center}}
+</style>
+<main>
+<header><h1>Heart of the rose</h1><p>A dare game for two. First to the centre wins a prize from the other.</p></header>
+<section class="art"><svg id="board" viewBox="-344 -344 688 688" role="img" aria-label="Spiral path of rose petals leading to the centre"></svg>
+<div class="key" id="key"></div></section>
+<style>
+#panel{display:grid;gap:16px}
+form{display:grid;gap:16px}label,legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
+input,select,textarea{width:100%;min-height:48px;border:2px solid #8b3148;border-radius:12px;background:var(--deep);padding:10px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;margin:0;padding:0}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--deep);border-radius:14px;padding:4px}
+.seg label{margin:0;position:relative;text-align:center}.seg input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;border-radius:11px;font-size:15px}
+.seg input:checked+span{background:var(--l1);color:#2c0511}.seg input:focus-visible+span{outline:3px solid #fff}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--soft)}details>div{display:grid;gap:10px}
+.add,.dare{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}#list{display:grid;gap:8px}.dare textarea{field-sizing:content;resize:vertical;display:block}.dare button{padding:10px 14px;font-size:15px}
+.small{color:var(--soft);font-size:14px}
+.dice{display:flex;gap:14px;justify-content:center}.die{width:62px;height:62px;border-radius:14px;background:#fff0ee;box-shadow:inset -4px -5px 0 #eebfc4;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px}
+.die i{width:10px;height:10px;border-radius:50%;place-self:center}.die i.on{background:#ad1537}
+.shake .die{animation:sh .12s infinite alternate}@keyframes sh{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-5px)}}
+.row{display:flex;gap:10px}.row button{flex:1}
+#play{display:grid;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}#who{overflow-wrap:anywhere}#say{color:var(--soft)}
+#play .row{gap:8px}#play .row button{padding:8px 6px;font-size:15px}#play .main{min-height:64px;border-radius:32px;font-size:21px}
+.playing .art{position:fixed;inset:0;margin:0}.playing .key{display:none}
+.playing #board{width:100%;height:100%;max-height:none}
+.playing #panel{position:fixed;z-index:1;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:12px 16px 14px;box-shadow:0 -3px 0 #7c2238}
+.playing #play{gap:10px}.playing .die{width:66px;height:66px}.playing #who{font-size:32px}
+</style>
+<section id="panel">
+<form id="setup" autocomplete="off">
+<div class="two"><div><label for="n0">Bee</label><input id="n0" maxlength="16" placeholder="Player one"></div><div><label for="n1">Butterfly</label><input id="n1" maxlength="16" placeholder="Player two"></div></div>
+<fieldset><legend>How far does it go?</legend><div class="seg" id="caps"></div></fieldset>
+<fieldset><legend>Length</legend><div class="seg"><label><input type="radio" name="dice" id="d2" value="2" checked><span>Faster, two dice</span></label><label><input type="radio" name="dice" id="d1" value="1"><span>Longer, one die</span></label></div></fieldset>
+<button class="main">Start the game</button>
+<details id="edit"><summary>Change the dares</summary><div><label for="ownl">Level</label><select id="ownl"></select>
+<label for="newd">Add a dare</label><div class="add"><input id="newd" maxlength="200" placeholder="Write your own"><button type="button" id="addb">Add</button></div>
+<p class="small" id="count" aria-live="polite"></p><div id="list"></div><button type="button" id="orig">Restore the original dares</button>
+<label for="xfer">Move your dares to another copy</label>
+<p class="small">Tap Copy here, open the other copy of the game, paste into this same box there, then tap Load.</p>
+<textarea id="xfer" rows="4" placeholder="Paste copied dares here"></textarea>
+<div class="row"><button type="button" id="cp">Copy my dares</button><button type="button" id="ld">Load dares</button></div>
+<p class="small" id="xmsg" role="status"></p></div></details>
+<p class="small">For consenting adults, 18+. Any card can be skipped, and either of you can stop at any time.</p>
+</form>
+<div id="play" hidden>
+<div class="top"><div><h2 id="who" aria-live="polite"></h2><p id="say"></p></div><div class="dice" id="dice"></div></div>
+<button class="main" id="roll">Roll</button>
+<div class="row"><button id="zoom">Whole board</button><button id="undo">Undo</button><button id="fresh">New game</button></div>
+</div>
+</section>
+</main>
+<style>
+dialog{border:0;padding:0;background:none;color:#2c0511;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;overflow-y:auto}
+dialog::backdrop{background:#1d030bf5}
+.card{padding:28px max(20px,calc(50vw - 340px)) 22px;min-height:100%;display:flex;flex-direction:column;gap:16px;text-align:center;background:var(--l0)}
+.card .mid{flex:1;display:grid;place-content:center;justify-items:center;gap:18px}
+.card .big{font-size:clamp(40px,12.5vw,72px);line-height:1.08;overflow-wrap:anywhere}
+.card[data-l="1"]{background:var(--l1)}.card[data-l="2"]{background:#ff8092}.card[data-l="3"]{background:var(--l3);color:#fff0ee}
+.card svg{width:min(230px,30vh);height:min(230px,30vh)}.card .big.long{font-size:clamp(34px,9.8vw,60px)}.card strong,.card #cnote{font-size:22px}.card .main{min-height:72px;border-radius:36px;font-size:24px}.card #alt button,.card #tim{min-height:58px;border-radius:29px;font-size:19px}.card button{background:#2c0511;color:#fff0ee}.card #skip,.card #hide{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.card #tim{font-variant-numeric:tabular-nums;min-width:170px}
+</style>
+<dialog id="dlg" aria-labelledby="ctext"><div class="card" id="card"><strong id="clev"></strong>
+<div class="mid"><svg id="crose" viewBox="-344 -344 688 688" aria-hidden="true"></svg><p class="big" id="ctext"></p><p id="cnote"></p><button id="tim" hidden></button></div>
+<button class="main" id="ok"></button><div class="row" id="alt"><button id="hide">Hide</button><button id="skip">Skip it</button></div></div></dialog>
+<script>{
+const LV=['Warm','Flirty','Heated','Bold'];
+const CARDS=[[
+"Hold your partner's hand and tell them the exact moment you knew you liked them.",
+"Give your partner a shoulder rub for 1 minute.",
+"Look into each other's eyes without speaking for 30 seconds.",
+"Name three things your partner wears that you can't ignore.",
+"Slow dance with your partner for 1 minute. No music needed.",
+"Kiss your partner's forehead, nose and both cheeks.",
+"Describe your first kiss together in as much detail as you can.",
+"Hug your partner from behind for 30 seconds.",
+"Give your partner a compliment you've never said out loud.",
+"Trace a word on your partner's back until they guess it.",
+"Play with your partner's hair for 1 minute.",
+"Tell your partner which photo of them is your favourite, and why.",
+"Kiss the inside of your partner's wrist.",
+"Whisper your partner's name the way you'd say it on a first date.",
+"Plan your next date night out loud in 60 seconds.",
+"Massage your partner's hands for 1 minute.",
+"Tell your partner what you noticed first when you met.",
+"Feed your partner something sweet.",
+"Act out how you flirted before you were together.",
+"Rest your forehead against your partner's and breathe together for 30 seconds.",
+"Share a small thing your partner does that always turns your head.",
+"Kiss your partner's hand like you've just been introduced.",
+"Pick a song that sounds like the two of you and play it.",
+"Sit so close that your knees touch, and stay there until your next turn.",
+"Describe your perfect lazy morning together.",
+"Give your partner a nickname they must answer to for the rest of the game.",
+"Tell your partner about a time you were secretly jealous.",
+"Give your partner a slow kiss on the cheek, as close to the lips as you dare.",
+"Say one thing you'd love to be thanked for, then thank your partner for something.",
+"Ask your partner out as if tonight were the very first time."
+],[
+"Kiss your partner's neck three times, each slower than the last.",
+"Whisper something in your partner's ear that you'd never say in public.",
+"Sit on your partner's lap, or pull them onto yours, until your next turn.",
+"Kiss your partner for 30 seconds without using your hands.",
+"Tell your partner which outfit of theirs you think about most.",
+"Trace your partner's lips with one fingertip.",
+"Give your partner your best smouldering look for 20 seconds. No laughing.",
+"Run your fingers slowly from your partner's shoulder to their fingertips.",
+"Tell your partner where you most like being kissed.",
+"Send your partner a flirty text right now.",
+"Hold your lips just short of your partner's for 15 seconds, then decide.",
+"Undo one button, or push up one sleeve, for your partner.",
+"Bite your partner's earlobe, gently.",
+"Rate your three favourite kisses with your partner, best one last.",
+"Dance for your partner for 30 seconds.",
+"Pin your partner's hands and kiss them once.",
+"Describe your partner as if they were a stranger you'd just spotted across a bar.",
+"Kiss your partner's collarbone from one side to the other.",
+"Tell your partner about a daydream you've had about them.",
+"Let your partner choose a place for you to kiss them.",
+"Give your partner a neck massage for 1 minute, ending with a kiss.",
+"Say the most daring place you've ever wanted to kiss your partner.",
+"Pull your partner in by their shirt and kiss them.",
+"Confess what your partner can do to get you in the mood.",
+"Close your eyes and find your partner's lips with your own.",
+"Use a chat-up line. If your partner smiles, they owe you a kiss.",
+"Breathe slowly along your partner's neck for 20 seconds without touching.",
+"Tell your partner what you'd have done tonight if this game didn't exist.",
+"Kiss your partner somewhere above the shoulders you've never kissed before.",
+"Set a secret signal that means 'take me home'."
+],[
+"Take off one piece of your clothing, slowly.",
+"Kiss your partner for 1 minute as if you've been apart for a month.",
+"Take off one piece of your partner's clothing using only one hand.",
+"Kiss a path from your partner's ear to their shoulder.",
+"Slide your hands under your partner's shirt for 30 seconds.",
+"Tell your partner, in detail, how you'd like tonight to end.",
+"Straddle your partner's lap and kiss them for 30 seconds.",
+"Cover your partner's eyes and kiss three places of your choosing.",
+"Run an ice cube, or a cool fingertip, down your partner's back.",
+"Give your partner a back massage with their shirt off for 2 minutes.",
+"Share a fantasy you'd be happy to try.",
+"Kiss your partner's stomach.",
+"Press your partner against the nearest wall and kiss them.",
+"Let your partner's hands go wherever they like for 30 seconds.",
+"Run your nails lightly down your partner's back.",
+"Kiss your partner's thigh, just above the knee.",
+"Tell your partner to stay perfectly still, then tease them for 30 seconds.",
+"Name the hottest moment the two of you have shared.",
+"Guide your partner's hand to where you'd like it for 20 seconds.",
+"Move against your partner to a slow song for 1 minute.",
+"Kiss your partner everywhere between the jaw and the collarbone.",
+"Tell your partner the one thing they do that you can never resist.",
+"Undo something your partner is wearing with your teeth.",
+"Whisper two things you want. Your partner picks one for later.",
+"Kiss down your partner's spine as far as you like.",
+"Pull your partner's hair gently while you kiss them.",
+"Give your partner a slow lap dance for 1 minute.",
+"Swap one piece of clothing with your partner.",
+"Tell your partner what you're wearing underneath, or show them.",
+"Give your partner an order. They may say no, but they may not laugh."
+],[
+"Strip down to your underwear and stay that way until the game ends.",
+"Blindfold your partner and tease them with your hands for 1 minute.",
+"Kiss your partner from the lips down, stopping where they tell you to.",
+"Let your partner undress you as far as they want.",
+"Lie on top of your partner and kiss them for 1 minute.",
+"Hold your partner's wrists above their head and kiss any bare skin you can reach.",
+"Give your partner a full body massage for 3 minutes, wherever they ask.",
+"Ask your partner exactly what they want, then do it for 1 minute.",
+"Touch your partner anywhere for 1 minute while they try not to make a sound.",
+"Tie your partner's hands loosely with something soft until your next turn.",
+"Kiss both of your partner's inner thighs, slowly.",
+"Take off whatever your partner chooses.",
+"Describe your boldest fantasy while your partner touches you.",
+"Be completely in charge of your partner for 2 minutes.",
+"Be completely at your partner's command for 2 minutes.",
+"Tease your partner for 1 minute, then stop and walk away.",
+"Kiss your partner somewhere that makes them gasp.",
+"Move the game to the bedroom. If you're already there, turn down the lights.",
+"Undress your partner without using your hands. You have 1 minute.",
+"Show your partner how you like to be touched.",
+"Use only your mouth on any part of your partner for 1 minute.",
+"Pick a position you'd like later, and strike the pose fully dressed.",
+"Press together with as little between you as you both like for 1 minute.",
+"Whisper the most explicit thing you're comfortable saying.",
+"Name a place in your home you haven't christened yet. Set a date.",
+"Trail warm breath and light kisses down your partner's body for 1 minute.",
+"Let your partner give you three instructions, one after another.",
+"Take a 2 minute break from the rules. Anything you both want.",
+"Bring your partner as close to losing focus as you can in 1 minute.",
+"Make a deal: name what you'll give your partner if you both quit now."
+]];
+const MORE=[
+[
+"Tell your partner three reasons you'd choose them again.",
+"Hold hands and swap stories about your best trip together for 2 minutes.",
+"Kiss your partner's shoulder.",
+"Guess what your partner is thinking. If you're wrong, give them a kiss.",
+"Do your best impression of your partner flirting.",
+"Give your partner a foot rub for 2 minutes.",
+"Tell your partner about a moment they made you proud.",
+"Lay your head in your partner's lap until your next turn.",
+"Describe your partner in five words. Make one of them a surprise.",
+"Recreate your favourite photo of the two of you.",
+"Tell your partner what you'd miss most if you were apart for a week.",
+"Give your partner a slow kiss on each eyelid.",
+"Say what your partner smells like to you, as poetically as you can.",
+"Pour your partner a drink and make a toast to them.",
+"Tell your partner the kindest thing they've ever done for you.",
+"Count your partner's freckles or marks and kiss your favourite one.",
+"Hold your partner's face in your hands for 15 seconds, then say one true thing.",
+"Name one thing you want to try together this year.",
+"Teach your partner a secret handshake that ends in a kiss.",
+"Tell your partner which of their habits you secretly adore."
+],
+[
+"Kiss your partner's palm, then place it wherever you like.",
+"Give your partner three kisses in three places. They choose the order.",
+"Tell your partner what they look like when they want you.",
+"Brush your lips over your partner's without quite kissing for 20 seconds.",
+"Leave a lipstick print, or a pretend one, somewhere on your partner.",
+"Describe the kiss you want, then get it.",
+"Slip a hand into your partner's back pocket until your next turn.",
+"Read any text on your phone aloud in your sexiest voice.",
+"Kiss the back of your partner's neck.",
+"Tell your partner about a time you wanted them and had to wait.",
+"Trace a slow line down your partner's back with one finger.",
+"Play footsie with your partner until your next turn.",
+"Tell your partner which part of them you'd kiss all day.",
+"Give your partner a hug that lasts 30 seconds and gets closer every second.",
+"Let your partner pose you however they like for 20 seconds.",
+"Kiss your partner upside down.",
+"Admit something you do on purpose because you know your partner likes it.",
+"Whisper a compliment about your partner's body.",
+"Walk across the room as if you know your partner is watching.",
+"Steal a kiss when your partner least expects it before your next turn."
+],
+[
+"Unbutton or unzip one thing your partner is wearing, without breaking eye contact.",
+"Kiss your partner's hip.",
+"Rub something scented, or just your warm hands, into your partner's shoulders for 2 minutes.",
+"Tell your partner where you want their hands right now.",
+"Kiss your partner with your bodies pressed together for 45 seconds.",
+"Trace the edge of your partner's underwear with one finger.",
+"Breathe warm air down your partner's neck, then kiss where you stopped.",
+"Let your partner remove one piece of your clothing.",
+"Tell your partner about the last time you thought of them in bed.",
+"Kiss your partner's back, one kiss for every year or month you've been together.",
+"Lie side by side and kiss for 1 minute.",
+"Rest your hand high on your partner's thigh until your next turn.",
+"Use a scarf, a sleeve or your hair to tickle your partner's bare skin for 30 seconds.",
+"Play a game of hot and cold until you find where your partner wants a kiss.",
+"Tell your partner what you'd wear to drive them wild.",
+"Bite your partner's lower lip, softly.",
+"Stand behind your partner and explore over their clothes for 30 seconds.",
+"Finish this sentence for your partner: 'Later tonight, I'm going to...'",
+"Kiss your partner's chest.",
+"Trade one secret turn-on each."
+],
+[
+"Undress each other for 1 minute. Stop exactly when the time is up.",
+"Tell your partner to close their eyes, then kiss five places they won't expect.",
+"Massage your partner's thighs for 2 minutes, moving as high as they'd like.",
+"Sit facing each other, legs entwined, and kiss for 2 minutes.",
+"Let your partner set one rule you must follow until the game ends.",
+"Guide your partner by voice alone for 1 minute. They do only what you say.",
+"Kiss your partner's lower back and work your way around.",
+"Tell your partner the last thing you want to hear tonight.",
+"Give your partner a choice of two bold things, then do the one they pick.",
+"Put on, or take off, something you know your partner loves.",
+"Run your tongue along your partner's collarbone.",
+"Tease your partner through whatever they still have on for 1 minute.",
+"Bring something from the bedroom drawer to the table. Your partner decides if it stays.",
+"Tell your partner a bedtime story starring the two of you. Leave nothing out you're happy to say.",
+"Hold your partner on the edge of a kiss for 30 seconds while your hands wander.",
+"Take a shower together, now or as soon as the game ends.",
+"Kiss your partner anywhere they point for 1 minute.",
+"Find a mirror, stand behind your partner and tell them what you see.",
+"Ask for the one thing you've been waiting for all game.",
+"Trade places: do to your partner the last thing they did to you, slower."
+]
+];
+MORE.forEach((m,i)=>CARDS[i].push(...m));
+const PRIZES=["A massage of any length, no clock-watching","Breakfast in bed tomorrow","One wish tonight, within reason","Total control of the next date night","An hour of undivided attention","A slow bath, run and poured for you","Your favourite dessert, fed to you","One fantasy, planned together","A whole evening with no phones","Whatever you whisper next"];
+const N=120,SP={6:'kiss',11:'again',14:'swap',17:'kiss',24:'again',28:'kiss',31:'swap',35:'again',40:'kiss',44:'swap',47:'again',52:'kiss',59:'again',64:'kiss',67:'swap',71:'again',77:'kiss',83:'again',88:'kiss',91:'swap',95:'again',101:'kiss',107:'again',110:'swap',113:'kiss'};
+const IC={kiss:'<path d="M0 9C-13 0-9-10-3-8Q0-7 0-4Q0-7 3-8C9-10 13 0 0 9Z" fill="#fff" stroke="#2c0511" stroke-width="2"/>',
+again:'<path d="M6-6A8 8 0 1 0 8 2M8-10V-4H2" fill="none" stroke="#2c0511" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+swap:'<path d="M-8-4H7L3-8M8 4H-7L-3 8" fill="none" stroke="#2c0511" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'};
+const $=i=>document.getElementById(i),T=Math.PI*12,R=a=>314-264*a/T;
+// evenly spaced points along the spiral
+const pts=[];{const s=[[0,0]];let L=0;for(let a=.005;a<=T;a+=.005){L+=R(a)*.005;s.push([a,L])}
+for(let i=0,k=0;i<N;i++){while(k<s.length-1&&s[k][1]<L*i/(N-1))k++;const a=s[k][0],r=R(a),b=a+Math.PI/2;pts.push([r*Math.cos(b),r*Math.sin(b),b])}}
+const col=['var(--l0)','var(--l1)','var(--l2)','var(--l3)'],edge=['#fff','#ffcfd5','#ff8da0','#d93a5c'],shade=['#f2b4bb','#ea7389','#bb2447','#7c0a24'];
+const lev=(i,c)=>Math.min(c-1,Math.floor(i*c/N));
+const BEE='<ellipse cx="-6" cy="-11" rx="7" ry="10" transform="rotate(-25 -6 -11)" fill="#fffd" stroke="#2c0511" stroke-width="1.5"/><ellipse cx="6" cy="-11" rx="7" ry="10" transform="rotate(25 6 -11)" fill="#fffd" stroke="#2c0511" stroke-width="1.5"/><ellipse rx="15" ry="11" fill="#ffc93c" stroke="#2c0511" stroke-width="2"/><path d="M-5-10V10M2-11V11" stroke="#2c0511" stroke-width="4"/><circle cx="9" cy="-2" r="2" fill="#2c0511"/><path d="M8 4q3 2 5-1" fill="none" stroke="#2c0511" stroke-width="1.5"/>';
+const FLY='<g fill="#5cc8f2" stroke="#2c0511" stroke-width="2"><path d="M0 0C-6-20-22-16-18-4Q-15 3 0 0ZM0 0C6-20 22-16 18-4Q15 3 0 0Z"/><path fill="#d6f3ff" d="M0 0C-17 0-15 15-7 13Q-1 11 0 0ZM0 0C17 0 15 15 7 13Q1 11 0 0Z"/></g><path d="M0-6V9M0-6l-4-8M0-6l4-8" stroke="#2c0511" stroke-width="3.5" stroke-linecap="round"/>';
+function rose(c,pawns){let h='';if(pawns)h+='<g transform="scale(1.64)"><path d="M-204 60Q-170 120-150 205Q-215 190-204 60ZM204 60Q170 120 150 205Q215 190 204 60Z" fill="#27553a"/><path d="M-200 80Q-185 150-155 200M200 80Q185 150 155 200" fill="none" stroke="#3d7a55" stroke-width="3"/></g>';
+pts.forEach(([x,y,b],i)=>{const l=lev(i,c);h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(b*57.2958+90).toFixed(1)}) scale(${(1-.16*i/N).toFixed(2)})"><path d="M-22 22C-44-6-30-29 0-26C30-29 44-6 22 22Q0 32-22 22Z" fill="${shade[l]}"/><path d="M-20 19C-39-4-27-24 0-21C27-24 39-4 20 19Q0 28-20 19Z" fill="${col[l]}"/><path d="M-27-10C-21-22-9-21 0-21C9-21 21-22 27-10" fill="none" stroke="${edge[l]}" stroke-width="3" stroke-linecap="round"/></g>`});
+if(pawns)pts.forEach(([x,y],i)=>{if(SP[i])h+=`<g transform="translate(${x} ${y})"><circle r="14" fill="#fff0ee"/>${IC[SP[i]]}</g>`});
+h+='<circle r="31" fill="#7c0a24"/><circle r="26" fill="#ffc93c"/><path d="M0 14C-22-1-14-17-5-13Q0-11 0-6Q0-11 5-13C14-17 22-1 0 14Z" fill="#ad1537"/>';
+if(pawns)h+=`<g class="pawn" id="p0">${BEE}</g><g class="pawn" id="p1">${FLY}</g>`;return h}
+$('crose').innerHTML=rose(4,false);
+$('key').innerHTML=[['kiss','Kiss'],['again','Roll again'],['swap','Swap places']].map(([k,t])=>`<span><svg viewBox="-14 -14 28 28" aria-hidden="true"><circle r="14" fill="#fff0ee"/>${IC[k]}</svg>${t}</span>`).join('');
+$('caps').innerHTML=LV.map((l,i)=>`<label><input type="radio" name="cap" id="c${i+1}" value="${i+1}"${i==2?' checked':''}><span>${l}</span></label>`).join('');
+$('ownl').innerHTML=LV.map((l,i)=>`<option value="${i}">${l}</option>`).join('');
+
+let S={phase:'setup',names:['',''],cap:3,dice:2,decks:[null,null,null,null],pos:[-1,-1],turn:0,used:[],roll:[3,5],card:null,prev:null,zoom:true,n:N},busy=false,open=false,tick=0,arm=0;
+const name=i=>S.names[i]||['Bee','Butterfly'][i],rnd=n=>Math.floor(Math.random()*n);
+const save=()=>{try{localStorage.setItem('rose-game',JSON.stringify(S))}catch(e){}};
+function place(){const same=S.pos[0]===S.pos[1]&&S.pos[0]>=0;[0,1].forEach(i=>{const p=S.pos[i];let x,y;if(p<0){x=i?300:-300;y=304}else if(p>=N){x=0;y=-4}else{[x,y]=pts[p];if(same)x+=i?11:-11}$('p'+i).style.transform=`translate(${x}px,${y}px) scale(1.2)`;
+if(i===S.turn){const z=S.phase==='play'&&S.zoom,on=S.phase!=='setup',u=Math.min(innerWidth,innerHeight)/688,k=z?(innerWidth<820?3.9:2.8):on&&innerWidth>innerHeight?.72:1;
+// shift up by half the control sheet so the piece sits in the open part of the screen
+const up=on?$('panel').offsetHeight/2/u:0,c=v=>Math.max(-283,Math.min(283,v));$('cam').style.transform=z?`translate(${-c(x)*k}px,${-c(y)*k-up}px) scale(${k})`:`translate(0px,${-up}px) scale(${k})`}})}
+function board(){$('board').innerHTML='<g id="cam">'+rose(S.cap,true)+'</g>';place()}
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dice(){$('dice').innerHTML=S.roll.slice(0,S.dice).map(v=>`<div class="die" role="img" aria-label="${v}">${[0,1,2,3,4,5,6,7,8].map(k=>`<i class="${PIP[v].includes(k)?'on':''}"></i>`).join('')}</div>`).join('')}
+function show(){const s=S.phase==='setup';document.body.classList.toggle('playing',!s);$('zoom').textContent=S.zoom?'Whole board':'Zoom in';$('zoom').hidden=S.phase==='win';$('setup').hidden=!s;$('play').hidden=s;
+if(!s){$('who').textContent=S.phase==='win'?name(S.turn)+' wins':name(S.turn)+"'s turn";const left=N-S.pos[S.turn];
+$('say').textContent=S.phase==='win'?'The prize is yours to claim.':`${left} ${left===1?'petal':'petals'} from the heart`;dice()}
+$('roll').hidden=S.phase==='win';$('roll').disabled=busy;$('undo').disabled=busy||!S.prev;$('fresh').disabled=busy;$('fresh').textContent='New game';arm=0;place();card()}
+function stopT(){clearInterval(tick);tick=0}
+function card(){const d=$('dlg'),c=S.card;stopT();if(!c||busy){if(d.open)d.close();return}
+const priv=c.k==='dare',up=!priv||open;$('card').dataset.l=c.l;$('clev').textContent=c.k==='win'?'':priv?LV[c.l]:'For both of you';
+$('crose').style.display=up&&priv?'none':'';
+$('ctext').textContent=up?c.t:`For ${name(S.turn)}'s eyes only`;
+$('ctext').classList.toggle('long',up&&c.t.length>80);$('cnote').textContent=up?(c.n||''):`${name(1-S.turn)}, look away.`;
+$('ok').textContent=!up?'Show my dare':c.k==='win'?'Back to the board':priv?'Done':c.k==='again'?'Roll again':'Carry on';
+$('alt').hidden=!(up&&priv)&&c.k!=='win';$('hide').textContent=c.k==='win'?'Another idea':'Hide';$('skip').hidden=c.k==='win';
+const m=up&&priv&&c.t.match(/(\d+) (second|minute)/);$('tim').hidden=!m;
+if(m){const s=m[1]*(m[2]==='minute'?60:1);$('tim').dataset.s=s;$('tim').textContent=`Start ${clock(s)} timer`}
+if(!d.open)d.showModal()}
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('tim').onclick=()=>{const b=$('tim');if(tick){stopT();b.textContent=`Start ${clock(+b.dataset.s)} timer`;return}
+const end=Date.now()+b.dataset.s*1000,f=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0){stopT();b.textContent="Time's up";try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}else b.textContent=clock(l)};tick=setInterval(f,200);f()};
+const deck=l=>{const d=(S.decks[l]||[]).map(x=>x.trim()).filter(Boolean);return d.length?d:CARDS[l]};
+const mine=l=>S.decks[l]||(S.decks[l]=[...CARDS[l]]);
+function count(){const l=+$('ownl').value,d=S.decks[l],n=d?d.filter(x=>x.trim()).length:CARDS[l].length;$('count').textContent=n?`${n} ${LV[l]} ${n===1?'dare':'dares'}. Tap one to edit it.`:'No dares left here, so the originals will be used.'}
+function list(){const l=+$('ownl').value;$('list').replaceChildren(...(S.decks[l]||CARDS[l]).map((t,i)=>{const d=document.createElement('div'),a=document.createElement('textarea'),b=document.createElement('button');d.className='dare';a.id='dare'+i;a.rows=2;a.maxLength=200;a.value=t;a.setAttribute('aria-label','Dare '+(i+1));a.oninput=()=>{mine(l)[i]=a.value.replace(/\n/g,' ');count()};
+b.type='button';b.textContent='Remove';b.onclick=()=>{mine(l).splice(i,1);save();list()};d.append(a,b);return d}));count();$('orig').textContent='Restore the original dares';sure=0}
+let sure=0;
+function add(){const t=$('newd').value.trim();if(!t)return;mine(+$('ownl').value).unshift(t);$('newd').value='';save();list()}
+$('addb').onclick=add;$('newd').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+$('orig').onclick=()=>{if(!sure){sure=1;$('orig').textContent=`Tap to reset all ${LV[$('ownl').value]} dares`;return}S.decks[$('ownl').value]=null;save();list()};
+$('cp').onclick=async()=>{const t=LV.map((n,l)=>`# ${n}\n${deck(l).join('\n')}`).join('\n\n');$('xfer').value=t;
+try{await navigator.clipboard.writeText(t);$('xmsg').textContent='Copied. Now paste it into the other copy of the game.'}catch(e){$('xfer').focus();$('xfer').select();$('xmsg').textContent='Your dares are selected in the box. Copy them from there.'}};
+$('ld').onclick=()=>{const got=[[],[],[],[]];let l=-1;for(const x of $('xfer').value.split('\n').map(y=>y.trim())){const h=x.match(/^#\s*(\w+)$/),k=h?LV.findIndex(n=>n.toLowerCase()===h[1].toLowerCase()):-1;if(k>=0)l=k;else if(x&&l>=0)got[l].push(x.slice(0,200))}
+const n=got.reduce((a,g)=>a+g.length,0);if(!n){$('xmsg').textContent='No dares found. Paste everything you copied, including the level names.';return}
+got.forEach((g,i)=>{if(g.length)S.decks[i]=g});save();list();$('xfer').value='';$('xmsg').textContent=`Loaded ${n} dares.`};
+function draw(l){const all=deck(l);
+let ids=all.map((_,i)=>l+'-'+i).filter(k=>!S.used.includes(k));if(!ids.length){S.used=S.used.filter(k=>k[0]!=l);ids=all.map((_,i)=>l+'-'+i)}
+const k=ids[rnd(ids.length)];S.used.push(k);return{k:'dare',l,t:all[+k.split('-')[1]]}}
+function prize(){return{k:'win',l:0,t:`${name(S.turn)} reached the heart`,n:`${name(1-S.turn)} owes you a prize. An idea: ${PRIZES[rnd(PRIZES.length)].toLowerCase()}.`}}
+function land(){const p=S.pos[S.turn];busy=false;open=false;
+if(p>=N){S.phase='win';S.card=prize()}
+else if(SP[p]==='kiss')S.card={k:'kiss',l:1,t:'Meet in the middle for a slow kiss',n:'No counting. Stop when you both want to.'};
+else if(SP[p]==='again')S.card={k:'again',l:0,t:`${name(S.turn)} rolls again`,n:'No dare on this petal.'};
+else if(SP[p]==='swap'){S.pos.reverse();S.card={k:'swap',l:0,t:'You two swap places',n:'Good news for one of you.'}}
+else S.card=draw(lev(p,S.cap));save();show()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('roll').onclick=async()=>{if(busy||S.card)return;S.prev=JSON.stringify({...S,prev:null});busy=true;show();$('dice').classList.add('shake');
+for(let i=0;i<5;i++){S.roll=[1+rnd(6),1+rnd(6)];dice();await wait(110)}
+$('dice').classList.remove('shake');const n=S.roll.slice(0,S.dice).reduce((a,b)=>a+b,0);$('say').textContent=`Rolled ${n}`;await wait(300);
+for(let i=0;i<n&&S.pos[S.turn]<N;i++){S.pos[S.turn]++;place();await wait(210)}
+await wait(350);land()};
+const next=()=>{const k=S.card.k;S.card=null;open=false;if(k!=='win'&&k!=='again')S.turn=1-S.turn;save();show()};
+$('ok').onclick=()=>{if(S.card.k==='dare'&&!open){open=true;card()}else next()};
+$('skip').onclick=next;
+$('hide').onclick=()=>{if(S.card.k==='win'){S.card=prize();save()}else open=false;card()};
+$('dlg').addEventListener('cancel',e=>e.preventDefault());
+$('undo').onclick=()=>{if(!S.prev)return;S={...S,...JSON.parse(S.prev)};save();show()};
+addEventListener('resize',()=>place());
+$('zoom').onclick=()=>{S.zoom=!S.zoom;save();$('zoom').textContent=S.zoom?'Whole board':'Zoom in';place()};
+$('board').onclick=()=>{if(S.phase==='play')$('zoom').click()};
+$('fresh').onclick=()=>{if(S.phase!=='win'&&!arm){arm=1;$('fresh').textContent='Tap to confirm';return}Object.assign(S,{phase:'setup',pos:[-1,-1],turn:0,used:[],card:null,prev:null});save();show()};
+$('setup').onsubmit=e=>{e.preventDefault();S.phase='play';S.turn=rnd(2);save();show();scrollTo(0,0)};
+$('setup').addEventListener('input',()=>{S.names=[$('n0').value.trim(),$('n1').value.trim()];save()});
+$('setup').addEventListener('change',e=>{if(e.target.name==='cap'){S.cap=+e.target.value;board()}if(e.target.name==='dice')S.dice=+e.target.value;save()});
+$('ownl').addEventListener('change',list);
+function boot(d){let o=d&&d.phase?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('rose-game'))}catch(e){}
+if(o&&o.phase){const was=o.n||40;S={...S,...o};
+// games saved on the older, shorter path keep their relative place
+if(was!==N){S.pos=S.pos.map(p=>p<0?p:p>=was?N:Math.floor(p*N/was));S.prev=null;S.n=N}}$('n0').value=S.names[0];$('n1').value=S.names[1];$('c'+S.cap).checked=true;$('d'+S.dice).checked=true;if(S.own){S.own.forEach((x,l)=>{const a=x.split('\n').map(y=>y.trim()).filter(Boolean);if(a.length)S.decks[l]=[...a,...CARDS[l]]});delete S.own;S.prev=null}
+list();board();show()}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>busy&&S.prev?JSON.parse(S.prev):S);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}</script></body></html>
